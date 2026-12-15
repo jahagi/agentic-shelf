@@ -2,3 +2,4 @@ data/demo/
 __pycache__/
 .env
 .venv/
+assets/dashboard-demo.png
