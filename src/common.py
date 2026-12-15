@@ -18,3 +18,9 @@ def load_config() -> dict:
 
 def load_brands() -> dict:
     return yaml.safe_load((DATA / "brands.yaml").read_text())
+
+
+def load_sources() -> dict:
+    """domain -> (source_type, owner)"""
+    raw = yaml.safe_load((DATA / "sources.yaml").read_text())
+    return {d: (t, owner) for t, m in raw.items() for d, owner in m.items()}

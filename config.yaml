@@ -1,8 +1,10 @@
 # Which AI assistants to audit. Turn a provider on once its API key is available.
 # Model names are confirmed against each provider's model list before the first real run.
-runs_per_prompt: 3          # answers vary run to run; repeat each prompt to measure stability
-temperature: 1.0            # default consumer-like behaviour
+runs_per_prompt: 2          # answers vary run to run; repeat each prompt to measure stability
 max_output_tokens: 900
+# memory = answer from training only; web = the assistant's live web search is on
+# (closest to the consumer apps, and it records which sources the assistant cites).
+modes: [memory, web]
 
 providers:
   anthropic:
@@ -18,7 +20,7 @@ providers:
     model: gemini-2.5-flash  # confirm the current Flash model before the first run
     env_key: GEMINI_API_KEY
   perplexity:
-    enabled: false           # optional: the only one here that searches the web live
+    enabled: true            # always searches the web; skipped automatically without a key
     model: sonar
     env_key: PERPLEXITY_API_KEY
 

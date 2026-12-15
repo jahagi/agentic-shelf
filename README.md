@@ -1,33 +1,55 @@
 # The Agentic Shelf
 
-**How visible are beauty brands and retailers when shoppers ask AI assistants what to buy?**
+**Which beauty brands and retailers do AI shopping assistants recommend, and which sources do they trust?**
 
-> 🚧 In progress. Findings will be added once the first weeks of real data are collected.
+**🔗 Live report:** https://jahagi.github.io/agentic-shelf/ (updates itself every week)
 
-<!-- hero GIF of the animated brand race goes here -->
+> 🚧 Data collection starts this week. Findings and the PRD land once a few weeks of real data are in.
 
 ## Why it matters
-Shoppers increasingly ask AI assistants for recommendations before they ever open a
-retailer's site. If an assistant names a brand, or tells a shopper to buy at Sephora vs. Ulta vs.
-Amazon, that shapes demand. This project measures that new shelf every week.
+Shoppers increasingly ask ChatGPT, Gemini, Claude or Perplexity what to buy before they ever open a
+retailer's site. When an assistant names a brand, or tells a shopper to buy at Sephora vs. Ulta vs. Amazon,
+it shapes demand, and nobody can see it in their analytics. This project measures that new
+"agentic shelf" every week, the way digital-shelf teams already measure Amazon search rank.
 
-## What it does
-1. **120 shopper prompts** across skincare, makeup, hair and fragrance, by intent
-   (best, budget, concern, dupe, luxury gift, where to buy, Sephora vs. Ulta, TikTok-trending).
-2. **Asks several AI assistants**, each prompt repeated 3 times (answers vary run to run).
-3. **Extracts** every brand (66, tagged by tier and parent company) and retailer mentioned, and the order they appear in.
-4. **Measures** share of voice, mention rate, top-3 rate and average rank, weekly.
-5. **Visualises** it in an interactive Streamlit dashboard with an animated brand race.
+## Questions it answers
+| Question | Who cares |
+|---|---|
+| Which brands win AI recommendations, and is that changing week to week? | Brand e-commerce and marketing |
+| Do assistants send shoppers to Sephora, Ulta, Amazon or the brand site? | Retailer site and category teams |
+| Does live web search change the answer vs. the model's training memory? | Anyone deciding where to invest in content |
+| Which sources (retailers, magazines, Reddit, TikTok) do assistants cite? | Brand PR, retail media, publishers |
+| Do luxury, prestige or mass brands win budget, dupe and gift questions? | Brand strategy and pricing |
+| How consistent are answers when you ask the same question twice? | Anyone reading these numbers |
 
-## Run it
+## How it works
+```
+prompts.csv (120 shopper questions)
+      │  8 intents × 15 categories: best, budget, concern, dupe, luxury gift, where to buy, Sephora vs Ulta, TikTok
+      ▼
+collect.py ── Claude · ChatGPT · Gemini · Perplexity, each in two modes:
+      │         memory = training only   ·   web = the assistant's live web search, sources recorded
+      ▼
+extract.py ── 66 brands (tier + parent company) · 15 retailers · ~100 classified source domains
+      ▼
+metrics.py ── share of voice · mention rate · top-3 rate · rank · bootstrap 95% CIs · run-to-run stability
+      ▼
+build_site.py → GitHub Pages report      streamlit_app.py → interactive dashboard
+      ▲
+GitHub Actions: runs it all every Monday and commits the new data
+```
+
+## Run it yourself
 ```bash
 pip install -r requirements.txt
 cd src
-python build_prompts.py                 # regenerate data/prompts.csv
-python collect.py --limit 5 --runs 1    # smoke test (needs API keys)
-python collect.py && python extract.py  # full weekly run
+python collect.py --limit 5 --runs 1   # smoke test (needs API keys in env vars)
+python collect.py && python extract.py && python build_site.py
 cd .. && streamlit run app/streamlit_app.py
 ```
+API keys are read from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `PERPLEXITY_API_KEY`;
+any missing key just skips that assistant.
+
 Demo without keys (synthetic data, kept in `data/demo/`, never used for findings):
 ```bash
 cd src && SHELF_DEMO=1 python collect.py --mock && SHELF_DEMO=1 python extract.py
@@ -35,9 +57,11 @@ cd .. && SHELF_DEMO=1 streamlit run app/streamlit_app.py
 ```
 
 ## Method notes and limitations
-- API answers can differ from the consumer apps (which add memory, location and live shopping features).
-- Brands the shopper named in the question (e.g. the product in a dupe question) are excluded from the metrics.
-- Brand matching uses names and aliases in `data/brands.yaml`; parent-company data should be re-checked.
+- API answers can differ from the consumer apps, which add memory, location and shopping features.
+- Answers are non-deterministic, so each question is asked twice and results carry confidence intervals.
+- Brands the shopper named in the question (e.g. the product in a dupe question) are excluded.
+- Brand matching uses names and aliases in `data/brands.yaml`; parent companies should be re-checked periodically.
+- Gemini returns redirect links for sources; the site's domain is taken from the citation title.
 
 ## Product work
-See [`pm/`](pm/) for the PRD, metrics and roadmap.
+[`pm/`](pm/): PRD, metrics and roadmap for an AI-shelf visibility product (in progress).

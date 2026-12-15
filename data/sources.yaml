@@ -1,0 +1,87 @@
+# Website domain -> source type and owner. Used to classify the sources AI assistants cite.
+# Anything not listed is "other". Subdomains match (e.g. www.allure.com -> allure.com).
+retailer:
+  sephora.com: Sephora
+  ulta.com: Ulta Beauty
+  amazon.com: Amazon
+  target.com: Target
+  walmart.com: Walmart
+  nordstrom.com: Nordstrom
+  bloomingdales.com: Bloomingdale's
+  saksfifthavenue.com: Saks
+  neimanmarcus.com: Neiman Marcus
+  macys.com: Macy's
+  cvs.com: CVS
+  walgreens.com: Walgreens
+  dermstore.com: Dermstore
+  spacenk.com: Space NK
+  kohls.com: Kohl's
+  revolve.com: Revolve
+  cultbeauty.com: Cult Beauty
+  lookfantastic.com: Lookfantastic
+  yesstyle.com: YesStyle
+  stylevana.com: Stylevana
+  oliveyoung.com: Olive Young
+  global.oliveyoung.com: Olive Young
+editorial:
+  allure.com: Condé Nast
+  vogue.com: Condé Nast
+  glamour.com: Condé Nast
+  self.com: Condé Nast
+  teenvogue.com: Condé Nast
+  gq.com: Condé Nast
+  harpersbazaar.com: Hearst
+  elle.com: Hearst
+  cosmopolitan.com: Hearst
+  marieclaire.com: Future
+  womenshealthmag.com: Hearst
+  goodhousekeeping.com: Hearst
+  oprahdaily.com: Hearst
+  townandcountrymag.com: Hearst
+  byrdie.com: Dotdash Meredith
+  instyle.com: Dotdash Meredith
+  people.com: Dotdash Meredith
+  verywellhealth.com: Dotdash Meredith
+  shape.com: Dotdash Meredith
+  realsimple.com: Dotdash Meredith
+  nytimes.com: New York Times (Wirecutter)
+  nymag.com: Vox Media (The Strategist)
+  thecut.com: Vox Media
+  refinery29.com: Vice Media
+  buzzfeed.com: BuzzFeed
+  wwd.com: Penske Media
+  beautyindependent.com: Beauty Independent
+  glossy.co: Digiday
+  forbes.com: Forbes
+  cnn.com: CNN (Underscored)
+  nbcnews.com: NBC (Select)
+  today.com: NBC
+  usatoday.com: Gannett
+  businessinsider.com: Business Insider
+  healthline.com: Healthline Media
+  medicalnewstoday.com: Healthline Media
+  intothegloss.com: Glossier
+  temptalia.com: Temptalia
+  fragrantica.com: Fragrantica
+  vogue.co.uk: Condé Nast
+  harpersbazaar.co.uk: Hearst
+social:
+  reddit.com: Reddit
+  youtube.com: YouTube
+  tiktok.com: TikTok
+  instagram.com: Instagram
+  pinterest.com: Pinterest
+  facebook.com: Meta
+  x.com: X
+  quora.com: Quora
+reference:
+  aad.org: American Academy of Dermatology
+  skincancer.org: Skin Cancer Foundation
+  ncbi.nlm.nih.gov: NIH
+  pubmed.ncbi.nlm.nih.gov: NIH
+  incidecoder.com: INCIDecoder
+  ewg.org: EWG
+  wikipedia.org: Wikipedia
+  clevelandclinic.org: Cleveland Clinic
+  mayoclinic.org: Mayo Clinic
+  webmd.com: WebMD

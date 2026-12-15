@@ -1,13 +1,13 @@
 """Ask every enabled AI assistant every shopper prompt and save the raw answers.
 
-Real run (needs API keys in the environment):
-    python src/collect.py
-Small smoke test:
-    python src/collect.py --limit 5 --runs 1
-Synthetic demo data (no keys; clearly marked synthetic, never for published findings):
+Real run (needs API keys):
+    python src/collect.py                      # all prompts, all modes in config.yaml
+    python src/collect.py --limit 5 --runs 1   # smoke test
+    python src/collect.py --only openai --modes web
+Synthetic demo data (no keys; kept in data/demo/, never used for findings):
     SHELF_DEMO=1 python src/collect.py --mock --weeks 8
 
-Output: data/raw/<YYYY-MM-DD>/<provider>.jsonl, one line per answer.
+Output: data/raw/<YYYY-MM-DD>/<provider>-<mode>.jsonl, one line per answer.
 """
 import argparse
 import csv
@@ -19,45 +19,7 @@ import sys
 import time
 
 from common import DATA, RAW, load_brands, load_config
-
-
-# ---------- provider calls ----------
-def ask_anthropic(model, system, prompt, max_tokens):
-    import anthropic
-    client = anthropic.Anthropic()
-    r = client.messages.create(model=model, system=system, max_tokens=max_tokens,
-                               messages=[{"role": "user", "content": prompt}])
-    return "".join(b.text for b in r.content if b.type == "text")
-
-
-def ask_openai(model, system, prompt, max_tokens):
-    from openai import OpenAI
-    r = OpenAI().responses.create(model=model, instructions=system, input=prompt,
-                                  max_output_tokens=max_tokens * 4)  # leave room for reasoning
-    return r.output_text
-
-
-def ask_gemini(model, system, prompt, max_tokens):
-    from google import genai
-    from google.genai import types
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    r = client.models.generate_content(
-        model=model, contents=prompt,
-        config=types.GenerateContentConfig(system_instruction=system,
-                                           max_output_tokens=max_tokens * 4))
-    return r.text or ""
-
-
-def ask_perplexity(model, system, prompt, max_tokens):
-    from openai import OpenAI
-    client = OpenAI(api_key=os.environ["PERPLEXITY_API_KEY"], base_url="https://api.perplexity.ai")
-    r = client.chat.completions.create(model=model, max_tokens=max_tokens, messages=[
-        {"role": "system", "content": system}, {"role": "user", "content": prompt}])
-    return r.choices[0].message.content
-
-
-ASK = {"anthropic": ask_anthropic, "openai": ask_openai,
-       "gemini": ask_gemini, "perplexity": ask_perplexity}
+from providers import ASK, WEB_ONLY, _key
 
 
 def call_with_retry(fn, *args, tries=4):
@@ -67,8 +29,8 @@ def call_with_retry(fn, *args, tries=4):
         except Exception as e:  # rate limits, timeouts
             if i == tries - 1:
                 raise
-            wait = 2 ** (i + 1)
-            print(f"  retry in {wait}s: {type(e).__name__}: {e}", file=sys.stderr)
+            wait = 2 ** (i + 2)
+            print(f"  retry in {wait}s: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
             time.sleep(wait)
 
 
@@ -78,42 +40,57 @@ def load_prompts(limit=None):
     return rows[:limit] if limit else rows
 
 
-# ---------- real collection ----------
 def collect(args):
     cfg = load_config()
     prompts = load_prompts(args.limit)
     runs = args.runs or cfg["runs_per_prompt"]
+    modes = args.modes or cfg["modes"]
     day = dt.date.today().isoformat()
     outdir = RAW / day
     outdir.mkdir(parents=True, exist_ok=True)
+    failures = 0
     for name, p in cfg["providers"].items():
         if not p["enabled"] or (args.only and name not in args.only):
             continue
-        if not os.environ.get(p["env_key"]):
+        if not _key(p["env_key"]):
             print(f"skip {name}: {p['env_key']} not set")
             continue
-        path = outdir / f"{name}.jsonl"
-        print(f"{name} ({p['model']}): {len(prompts)} prompts x {runs} runs -> {path}")
-        with path.open("a") as f:
-            for row in prompts:
-                for run in range(runs):
-                    try:
-                        text = call_with_retry(ASK[name], p["model"], cfg["system_prompt"],
-                                               row["prompt"], cfg["max_output_tokens"])
-                        err = None
-                    except Exception as e:
-                        text, err = "", f"{type(e).__name__}: {e}"
-                        print(f"  FAILED {row['prompt_id']}: {err}", file=sys.stderr)
-                    f.write(json.dumps({
-                        "date": day, "provider": name, "model": p["model"], "run": run,
-                        "synthetic": False, "error": err, **row, "answer": text}) + "\n")
-                    f.flush()
+        for mode in modes:
+            if name in WEB_ONLY and mode != "web":
+                continue
+            path = outdir / f"{name}-{mode}.jsonl"
+            print(f"{name} [{mode}] ({p['model']}): {len(prompts)} prompts x {runs} runs -> {path.name}")
+            with path.open("a") as f:
+                for row in prompts:
+                    for run in range(runs):
+                        t0 = time.time()
+                        try:
+                            text, sources = call_with_retry(
+                                ASK[name], p["model"], cfg["system_prompt"], row["prompt"],
+                                cfg["max_output_tokens"], mode)
+                            err = None
+                        except Exception as e:
+                            text, sources, err = "", [], f"{type(e).__name__}: {str(e)[:300]}"
+                            failures += 1
+                            print(f"  FAILED {row['prompt_id']}: {err}", file=sys.stderr)
+                        f.write(json.dumps({
+                            "date": day, "collected_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                            "provider": name, "model": p["model"], "mode": mode, "run": run,
+                            "synthetic": False, "error": err, "latency_s": round(time.time() - t0, 2),
+                            **row, "answer": text, "sources": sources}) + "\n")
+                        f.flush()
+    print(f"done; {failures} failed calls")
 
 
 # ---------- synthetic demo data ----------
+MOCK_SOURCES = ["sephora.com", "ulta.com", "amazon.com", "reddit.com", "allure.com", "byrdie.com",
+                "nytimes.com", "nymag.com", "vogue.com", "youtube.com", "tiktok.com", "cerave.com",
+                "healthline.com", "elle.com", "target.com", "dermstore.com"]
+
+
 def mock(args):
     """Fake answers whose brand mix drifts week to week, so the pipeline and the
-    animated dashboard can be built before real data exists."""
+    dashboard can be built before real data exists."""
     if os.environ.get("SHELF_DEMO") != "1":
         sys.exit("Run mock data with SHELF_DEMO=1 so it stays in data/demo/.")
     rng = random.Random(7)
@@ -123,6 +100,7 @@ def mock(args):
     retailers = [r for r in brands["retailers"] if r != "Brand website"]
     base = {b: rng.lognormvariate(0, 0.9) for b in names}
     trend = {b: rng.gauss(0, 0.08) for b in names}
+    src_w = {s: rng.lognormvariate(0, 0.7) for s in MOCK_SOURCES}
     bias = {"anthropic": "derm", "openai": "prestige", "gemini": "mass", "perplexity": "masstige"}
     prompts = load_prompts(args.limit)
     start = dt.date.today() - dt.timedelta(weeks=args.weeks - 1)
@@ -131,31 +109,39 @@ def mock(args):
         outdir = RAW / day
         outdir.mkdir(parents=True, exist_ok=True)
         for prov, fav in bias.items():
-            with (outdir / f"{prov}.jsonl").open("w") as f:
-                for row in prompts:
-                    weights = []
-                    for b in names:
-                        wgt = base[b] * (1 + trend[b]) ** w
-                        if tiers[b] == fav:
-                            wgt *= 1.8
-                        if row["intent"] in ("budget", "dupe") and tiers[b] in ("mass", "masstige", "derm"):
-                            wgt *= 3
-                        if row["intent"] == "luxury" and tiers[b] in ("luxury", "prestige"):
-                            wgt *= 4
-                        weights.append(wgt)
-                    picks = []
-                    while len(picks) < 4:
-                        b = rng.choices(names, weights)[0]
-                        if b not in picks:
-                            picks.append(b)
-                    shops = rng.sample(retailers[:6], 2)
-                    lines = [f"{i + 1}. **{b}** - a popular pick for this." for i, b in enumerate(picks)]
-                    text = "Here are some options:\n" + "\n".join(lines) + \
-                        f"\n\nYou can find these at {shops[0]} or {shops[1]}."
-                    f.write(json.dumps({"date": day, "provider": prov, "model": "synthetic",
-                                        "run": 0, "synthetic": True, "error": None,
-                                        **row, "answer": text}) + "\n")
-    print(f"wrote synthetic data for {args.weeks} weeks x {len(bias)} providers")
+            for mode in (["web"] if prov in WEB_ONLY else ["memory", "web"]):
+                with (outdir / f"{prov}-{mode}.jsonl").open("w") as f:
+                    for row in prompts:
+                        for run in range(2):
+                            weights = []
+                            for b in names:
+                                wgt = base[b] * (1 + trend[b]) ** w
+                                if tiers[b] == fav:
+                                    wgt *= 1.8
+                                if mode == "web" and tiers[b] in ("masstige", "mass"):
+                                    wgt *= 1.4
+                                if row["intent"] in ("budget", "dupe") and tiers[b] in ("mass", "masstige", "derm"):
+                                    wgt *= 3
+                                if row["intent"] == "luxury" and tiers[b] in ("luxury", "prestige"):
+                                    wgt *= 4
+                                weights.append(wgt)
+                            picks = []
+                            while len(picks) < rng.randint(3, 6):
+                                b = rng.choices(names, weights)[0]
+                                if b not in picks:
+                                    picks.append(b)
+                            shops = rng.sample(retailers[:6], 2)
+                            lines = [f"{i + 1}. **{b}** - a popular pick for this." for i, b in enumerate(picks)]
+                            text = "Here are some options:\n" + "\n".join(lines) + \
+                                f"\n\nYou can find these at {shops[0]} or {shops[1]}."
+                            srcs = [] if mode == "memory" else [
+                                f"https://www.{d}/article" for d in
+                                set(rng.choices(MOCK_SOURCES, [src_w[s] for s in MOCK_SOURCES], k=4))]
+                            f.write(json.dumps({
+                                "date": day, "collected_at": day, "provider": prov, "model": "synthetic",
+                                "mode": mode, "run": run, "synthetic": True, "error": None,
+                                "latency_s": 0, **row, "answer": text, "sources": srcs}) + "\n")
+    print(f"wrote synthetic data for {args.weeks} weeks")
 
 
 if __name__ == "__main__":
@@ -164,6 +150,7 @@ if __name__ == "__main__":
     ap.add_argument("--weeks", type=int, default=8)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--runs", type=int)
+    ap.add_argument("--modes", nargs="*", choices=["memory", "web"])
     ap.add_argument("--only", nargs="*", help="providers to run, e.g. --only anthropic")
     a = ap.parse_args()
     mock(a) if a.mock else collect(a)
