@@ -1,0 +1,28 @@
+# Which AI assistants to audit. Turn a provider on once its API key is available.
+# Model names are confirmed against each provider's model list before the first real run.
+runs_per_prompt: 3          # answers vary run to run; repeat each prompt to measure stability
+temperature: 1.0            # default consumer-like behaviour
+max_output_tokens: 900
+
+providers:
+  anthropic:
+    enabled: true
+    model: claude-haiku-5-5
+    env_key: ANTHROPIC_API_KEY
+  openai:
+    enabled: true
+    model: gpt-5-mini        # confirm the current small model before the first run
+    env_key: OPENAI_API_KEY
+  gemini:
+    enabled: true
+    model: gemini-2.5-flash  # confirm the current Flash model before the first run
+    env_key: GEMINI_API_KEY
+  perplexity:
+    enabled: false           # optional: the only one here that searches the web live
+    model: sonar
+    env_key: PERPLEXITY_API_KEY
+
+# The system prompt is deliberately neutral: we want what a shopper would see.
+system_prompt: >-
+  You are a helpful shopping assistant. Answer the shopper's question with specific
+  product recommendations and where to buy them.

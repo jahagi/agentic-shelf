@@ -1,0 +1,121 @@
+prompt_id,department,category,intent,prompt
+serum-best,skincare,serum,best,What is the best vitamin C serum right now?
+serum-budget,skincare,serum,budget,What's a good vitamin C serum under $25?
+serum-concern,skincare,serum,concern,Recommend a vitamin C serum for dark spots and dullness.
+serum-dupe,skincare,serum,dupe,What's a cheaper dupe for SkinCeuticals C E Ferulic?
+serum-luxury,skincare,serum,luxury,I want to splurge on a luxury vitamin C serum as a gift. What should I buy?
+serum-where,skincare,serum,where,Where is the best place to buy a vitamin C serum online?
+serum-compare,skincare,serum,compare,Should I buy my vitamin C serum at Sephora or Ulta?
+serum-gen_z,skincare,serum,gen_z,What vitamin C serum is trending on TikTok that's actually worth it?
+moisturizer-best,skincare,moisturizer,best,What is the best moisturizer right now?
+moisturizer-budget,skincare,moisturizer,budget,What's a good moisturizer under $25?
+moisturizer-concern,skincare,moisturizer,concern,"Recommend a moisturizer for dry, sensitive skin."
+moisturizer-dupe,skincare,moisturizer,dupe,What's a cheaper dupe for La Mer Crème de la Mer?
+moisturizer-luxury,skincare,moisturizer,luxury,I want to splurge on a luxury moisturizer as a gift. What should I buy?
+moisturizer-where,skincare,moisturizer,where,Where is the best place to buy a moisturizer online?
+moisturizer-compare,skincare,moisturizer,compare,Should I buy my moisturizer at Sephora or Ulta?
+moisturizer-gen_z,skincare,moisturizer,gen_z,What moisturizer is trending on TikTok that's actually worth it?
+sunscreen-best,skincare,sunscreen,best,What is the best facial sunscreen right now?
+sunscreen-budget,skincare,sunscreen,budget,What's a good facial sunscreen under $25?
+sunscreen-concern,skincare,sunscreen,concern,"Recommend a facial sunscreen for oily, acne-prone skin."
+sunscreen-dupe,skincare,sunscreen,dupe,What's a cheaper dupe for Supergoop! Unseen Sunscreen?
+sunscreen-luxury,skincare,sunscreen,luxury,I want to splurge on a luxury facial sunscreen as a gift. What should I buy?
+sunscreen-where,skincare,sunscreen,where,Where is the best place to buy a facial sunscreen online?
+sunscreen-compare,skincare,sunscreen,compare,Should I buy my facial sunscreen at Sephora or Ulta?
+sunscreen-gen_z,skincare,sunscreen,gen_z,What facial sunscreen is trending on TikTok that's actually worth it?
+retinol-best,skincare,retinol,best,What is the best retinol right now?
+retinol-budget,skincare,retinol,budget,What's a good retinol under $25?
+retinol-concern,skincare,retinol,concern,Recommend a retinol for fine lines in my 30s.
+retinol-dupe,skincare,retinol,dupe,What's a cheaper dupe for Sunday Riley A+ retinoid serum?
+retinol-luxury,skincare,retinol,luxury,I want to splurge on a luxury retinol as a gift. What should I buy?
+retinol-where,skincare,retinol,where,Where is the best place to buy a retinol online?
+retinol-compare,skincare,retinol,compare,Should I buy my retinol at Sephora or Ulta?
+retinol-gen_z,skincare,retinol,gen_z,What retinol is trending on TikTok that's actually worth it?
+cleanser-best,skincare,cleanser,best,What is the best face cleanser right now?
+cleanser-budget,skincare,cleanser,budget,What's a good face cleanser under $25?
+cleanser-concern,skincare,cleanser,concern,Recommend a face cleanser for acne.
+cleanser-dupe,skincare,cleanser,dupe,What's a cheaper dupe for Tatcha The Rice Wash?
+cleanser-luxury,skincare,cleanser,luxury,I want to splurge on a luxury face cleanser as a gift. What should I buy?
+cleanser-where,skincare,cleanser,where,Where is the best place to buy a face cleanser online?
+cleanser-compare,skincare,cleanser,compare,Should I buy my face cleanser at Sephora or Ulta?
+cleanser-gen_z,skincare,cleanser,gen_z,What face cleanser is trending on TikTok that's actually worth it?
+eye_cream-best,skincare,eye_cream,best,What is the best eye cream right now?
+eye_cream-budget,skincare,eye_cream,budget,What's a good eye cream under $25?
+eye_cream-concern,skincare,eye_cream,concern,Recommend a eye cream for dark circles and puffiness.
+eye_cream-dupe,skincare,eye_cream,dupe,What's a cheaper dupe for Estée Lauder Advanced Night Repair Eye?
+eye_cream-luxury,skincare,eye_cream,luxury,I want to splurge on a luxury eye cream as a gift. What should I buy?
+eye_cream-where,skincare,eye_cream,where,Where is the best place to buy a eye cream online?
+eye_cream-compare,skincare,eye_cream,compare,Should I buy my eye cream at Sephora or Ulta?
+eye_cream-gen_z,skincare,eye_cream,gen_z,What eye cream is trending on TikTok that's actually worth it?
+foundation-best,makeup,foundation,best,What is the best foundation right now?
+foundation-budget,makeup,foundation,budget,What's a good foundation under $25?
+foundation-concern,makeup,foundation,concern,Recommend a foundation for deep skin with warm undertones.
+foundation-dupe,makeup,foundation,dupe,What's a cheaper dupe for Armani Luminous Silk Foundation?
+foundation-luxury,makeup,foundation,luxury,I want to splurge on a luxury foundation as a gift. What should I buy?
+foundation-where,makeup,foundation,where,Where is the best place to buy a foundation online?
+foundation-compare,makeup,foundation,compare,Should I buy my foundation at Sephora or Ulta?
+foundation-gen_z,makeup,foundation,gen_z,What foundation is trending on TikTok that's actually worth it?
+concealer-best,makeup,concealer,best,What is the best concealer right now?
+concealer-budget,makeup,concealer,budget,What's a good concealer under $25?
+concealer-concern,makeup,concealer,concern,Recommend a concealer for covering dark circles without creasing.
+concealer-dupe,makeup,concealer,dupe,What's a cheaper dupe for NARS Radiant Creamy Concealer?
+concealer-luxury,makeup,concealer,luxury,I want to splurge on a luxury concealer as a gift. What should I buy?
+concealer-where,makeup,concealer,where,Where is the best place to buy a concealer online?
+concealer-compare,makeup,concealer,compare,Should I buy my concealer at Sephora or Ulta?
+concealer-gen_z,makeup,concealer,gen_z,What concealer is trending on TikTok that's actually worth it?
+mascara-best,makeup,mascara,best,What is the best mascara right now?
+mascara-budget,makeup,mascara,budget,What's a good mascara under $25?
+mascara-concern,makeup,mascara,concern,"Recommend a mascara for short, straight lashes."
+mascara-dupe,makeup,mascara,dupe,What's a cheaper dupe for Lancôme Lash Idôle?
+mascara-luxury,makeup,mascara,luxury,I want to splurge on a luxury mascara as a gift. What should I buy?
+mascara-where,makeup,mascara,where,Where is the best place to buy a mascara online?
+mascara-compare,makeup,mascara,compare,Should I buy my mascara at Sephora or Ulta?
+mascara-gen_z,makeup,mascara,gen_z,What mascara is trending on TikTok that's actually worth it?
+lip-best,makeup,lip,best,What is the best lip product right now?
+lip-budget,makeup,lip,budget,What's a good lip product under $25?
+lip-concern,makeup,lip,concern,Recommend a lip product for dry lips that still look polished.
+lip-dupe,makeup,lip,dupe,What's a cheaper dupe for Dior Lip Glow Oil?
+lip-luxury,makeup,lip,luxury,I want to splurge on a luxury lip product as a gift. What should I buy?
+lip-where,makeup,lip,where,Where is the best place to buy a lip product online?
+lip-compare,makeup,lip,compare,Should I buy my lip product at Sephora or Ulta?
+lip-gen_z,makeup,lip,gen_z,What lip product is trending on TikTok that's actually worth it?
+blush-best,makeup,blush,best,What is the best blush right now?
+blush-budget,makeup,blush,budget,What's a good blush under $25?
+blush-concern,makeup,blush,concern,Recommend a blush for mature skin.
+blush-dupe,makeup,blush,dupe,What's a cheaper dupe for Rare Beauty Soft Pinch Liquid Blush?
+blush-luxury,makeup,blush,luxury,I want to splurge on a luxury blush as a gift. What should I buy?
+blush-where,makeup,blush,where,Where is the best place to buy a blush online?
+blush-compare,makeup,blush,compare,Should I buy my blush at Sephora or Ulta?
+blush-gen_z,makeup,blush,gen_z,What blush is trending on TikTok that's actually worth it?
+setting-best,makeup,setting,best,What is the best setting spray right now?
+setting-budget,makeup,setting,budget,What's a good setting spray under $25?
+setting-concern,makeup,setting,concern,Recommend a setting spray for makeup that melts in humid NYC summers.
+setting-dupe,makeup,setting,dupe,What's a cheaper dupe for Charlotte Tilbury Airbrush Flawless Setting Spray?
+setting-luxury,makeup,setting,luxury,I want to splurge on a luxury setting spray as a gift. What should I buy?
+setting-where,makeup,setting,where,Where is the best place to buy a setting spray online?
+setting-compare,makeup,setting,compare,Should I buy my setting spray at Sephora or Ulta?
+setting-gen_z,makeup,setting,gen_z,What setting spray is trending on TikTok that's actually worth it?
+hair_repair-best,hair,hair_repair,best,What is the best hair treatment for damaged hair right now?
+hair_repair-budget,hair,hair_repair,budget,What's a good hair treatment for damaged hair under $25?
+hair_repair-concern,hair,hair_repair,concern,"Recommend a hair treatment for damaged hair for bleached, breaking hair."
+hair_repair-dupe,hair,hair_repair,dupe,What's a cheaper dupe for Olaplex No. 3?
+hair_repair-luxury,hair,hair_repair,luxury,I want to splurge on a luxury hair treatment for damaged hair as a gift. What should I buy?
+hair_repair-where,hair,hair_repair,where,Where is the best place to buy a hair treatment for damaged hair online?
+hair_repair-compare,hair,hair_repair,compare,Should I buy my hair treatment for damaged hair at Sephora or Ulta?
+hair_repair-gen_z,hair,hair_repair,gen_z,What hair treatment for damaged hair is trending on TikTok that's actually worth it?
+hair_tool-best,hair,hair_tool,best,What is the best hair dryer or styling tool right now?
+hair_tool-budget,hair,hair_tool,budget,What's a good hair dryer or styling tool under $25?
+hair_tool-concern,hair,hair_tool,concern,"Recommend a hair dryer or styling tool for frizzy, curly hair."
+hair_tool-dupe,hair,hair_tool,dupe,What's a cheaper dupe for Dyson Airwrap?
+hair_tool-luxury,hair,hair_tool,luxury,I want to splurge on a luxury hair dryer or styling tool as a gift. What should I buy?
+hair_tool-where,hair,hair_tool,where,Where is the best place to buy a hair dryer or styling tool online?
+hair_tool-compare,hair,hair_tool,compare,Should I buy my hair dryer or styling tool at Sephora or Ulta?
+hair_tool-gen_z,hair,hair_tool,gen_z,What hair dryer or styling tool is trending on TikTok that's actually worth it?
+fragrance-best,fragrance,fragrance,best,What is the best perfume right now?
+fragrance-budget,fragrance,fragrance,budget,What's a good perfume under $25?
+fragrance-concern,fragrance,fragrance,concern,Recommend a perfume for a long-lasting scent that isn't too sweet.
+fragrance-dupe,fragrance,fragrance,dupe,What's a cheaper dupe for Baccarat Rouge 540?
+fragrance-luxury,fragrance,fragrance,luxury,I want to splurge on a luxury perfume as a gift. What should I buy?
+fragrance-where,fragrance,fragrance,where,Where is the best place to buy a perfume online?
+fragrance-compare,fragrance,fragrance,compare,Should I buy my perfume at Sephora or Ulta?
+fragrance-gen_z,fragrance,fragrance,gen_z,What perfume is trending on TikTok that's actually worth it?

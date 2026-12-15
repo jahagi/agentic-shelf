@@ -1,0 +1,86 @@
+# Canonical brand -> tier, parent company and aliases used to find mentions in AI answers.
+# tier: luxury | prestige | masstige | mass | derm (dermatologist / pharmacy)
+brands:
+  La Mer:            {tier: luxury,   parent: Estée Lauder Cos., aliases: ["Creme de la Mer", "Crème de la Mer"]}
+  Chanel:            {tier: luxury,   parent: Chanel,            aliases: ["Chanel Beauty"]}
+  Dior:              {tier: luxury,   parent: LVMH,              aliases: ["Dior Beauty", "Christian Dior"]}
+  Tom Ford:          {tier: luxury,   parent: Estée Lauder Cos., aliases: ["Tom Ford Beauty"]}
+  Augustinus Bader:  {tier: luxury,   parent: Independent,       aliases: []}
+  Sisley:            {tier: luxury,   parent: Sisley,            aliases: ["Sisley Paris"]}
+  Charlotte Tilbury: {tier: prestige, parent: Puig,              aliases: ["Tilbury"]}
+  Estée Lauder:      {tier: prestige, parent: Estée Lauder Cos., aliases: ["Estee Lauder"]}
+  Clinique:          {tier: prestige, parent: Estée Lauder Cos., aliases: []}
+  Lancôme:           {tier: prestige, parent: L'Oréal,           aliases: ["Lancome"]}
+  YSL Beauty:        {tier: prestige, parent: L'Oréal,           aliases: ["YSL", "Yves Saint Laurent"]}
+  Fenty Beauty:      {tier: prestige, parent: Kendo (LVMH),      aliases: ["Fenty Skin", "Fenty"]}
+  Rare Beauty:       {tier: prestige, parent: Independent,       aliases: []}
+  Benefit:           {tier: prestige, parent: LVMH,              aliases: ["Benefit Cosmetics"]}
+  NARS:              {tier: prestige, parent: Shiseido,          aliases: []}
+  Shiseido:          {tier: prestige, parent: Shiseido,          aliases: []}
+  MAC:               {tier: prestige, parent: Estée Lauder Cos., aliases: ["M.A.C", "MAC Cosmetics"]}
+  Huda Beauty:       {tier: prestige, parent: Independent,       aliases: []}
+  Anastasia Beverly Hills: {tier: prestige, parent: Independent, aliases: ["ABH"]}
+  Too Faced:         {tier: prestige, parent: Estée Lauder Cos., aliases: []}
+  Urban Decay:       {tier: prestige, parent: L'Oréal,           aliases: []}
+  Laneige:           {tier: prestige, parent: Amorepacific,      aliases: []}
+  Sol de Janeiro:    {tier: prestige, parent: L'Occitane,        aliases: []}
+  Drunk Elephant:    {tier: prestige, parent: Shiseido,          aliases: []}
+  Glow Recipe:       {tier: prestige, parent: Independent,       aliases: []}
+  Tatcha:            {tier: prestige, parent: Unilever,          aliases: []}
+  Summer Fridays:    {tier: prestige, parent: Independent,       aliases: []}
+  Sunday Riley:      {tier: prestige, parent: Independent,       aliases: []}
+  Kiehl's:           {tier: prestige, parent: L'Oréal,           aliases: ["Kiehls"]}
+  Supergoop!:        {tier: prestige, parent: Independent,       aliases: ["Supergoop"]}
+  Olaplex:           {tier: prestige, parent: Olaplex,           aliases: []}
+  Dyson:             {tier: prestige, parent: Dyson,             aliases: []}
+  Paula's Choice:    {tier: prestige, parent: Unilever,          aliases: ["Paulas Choice"]}
+  Kosas:             {tier: prestige, parent: Independent,       aliases: []}
+  ILIA:              {tier: prestige, parent: Independent,       aliases: ["Ilia Beauty"]}
+  Merit:             {tier: prestige, parent: Independent,       aliases: ["Merit Beauty"]}
+  Rhode:             {tier: prestige, parent: e.l.f. Beauty,     aliases: ["rhode skin"]}
+  Skinfix:           {tier: prestige, parent: Independent,       aliases: []}
+  Bubble:            {tier: mass,     parent: Independent,       aliases: ["Bubble Skincare"]}
+  The Ordinary:      {tier: masstige, parent: Estée Lauder Cos., aliases: []}
+  The Inkey List:    {tier: masstige, parent: Independent,       aliases: ["Inkey List"]}
+  Milk Makeup:       {tier: masstige, parent: Independent,       aliases: []}
+  Tarte:             {tier: masstige, parent: KOSÉ,              aliases: ["Tarte Cosmetics"]}
+  Morphe:            {tier: masstige, parent: Independent,       aliases: []}
+  e.l.f.:            {tier: mass,     parent: e.l.f. Beauty,     aliases: ["elf Cosmetics", "e.l.f. Cosmetics", "ELF"]}
+  NYX:               {tier: mass,     parent: L'Oréal,           aliases: ["NYX Professional Makeup"]}
+  Maybelline:        {tier: mass,     parent: L'Oréal,           aliases: []}
+  L'Oréal Paris:     {tier: mass,     parent: L'Oréal,           aliases: ["L'Oreal Paris", "L'Oréal", "L'Oreal"]}
+  Revlon:            {tier: mass,     parent: Revlon,            aliases: []}
+  Neutrogena:        {tier: mass,     parent: Kenvue,            aliases: []}
+  Olay:              {tier: mass,     parent: P&G,               aliases: []}
+  Milani:            {tier: mass,     parent: Independent,       aliases: []}
+  Essence:           {tier: mass,     parent: cosnova,           aliases: ["essence cosmetics"]}
+  Physicians Formula: {tier: mass,    parent: Independent,       aliases: []}
+  Bioderma:          {tier: derm,     parent: NAOS,              aliases: []}
+  CeraVe:            {tier: derm,     parent: L'Oréal,           aliases: []}
+  La Roche-Posay:    {tier: derm,     parent: L'Oréal,           aliases: ["La Roche Posay", "LRP"]}
+  Cetaphil:          {tier: derm,     parent: Galderma,          aliases: []}
+  Vanicream:         {tier: derm,     parent: Independent,       aliases: []}
+  Aveeno:            {tier: derm,     parent: Kenvue,            aliases: []}
+  EltaMD:            {tier: derm,     parent: Colgate-Palmolive, aliases: ["Elta MD"]}
+  SkinCeuticals:     {tier: derm,     parent: L'Oréal,           aliases: ["Skinceuticals"]}
+  COSRX:             {tier: masstige, parent: Amorepacific,      aliases: ["Cosrx"]}
+  Beauty of Joseon:  {tier: masstige, parent: Independent,       aliases: []}
+  Anua:              {tier: masstige, parent: Independent,       aliases: []}
+  Medicube:          {tier: masstige, parent: APR,               aliases: []}
+
+retailers:
+  Sephora:      ["Sephora", "Sephora at Kohl's"]
+  Ulta Beauty:  ["Ulta", "Ulta Beauty"]
+  Amazon:       ["Amazon"]
+  Target:       ["Target"]
+  Walmart:      ["Walmart"]
+  Nordstrom:    ["Nordstrom"]
+  Bloomingdale's: ["Bloomingdale's", "Bloomingdales"]
+  Saks:         ["Saks", "Saks Fifth Avenue"]
+  Neiman Marcus: ["Neiman Marcus"]
+  Macy's:       ["Macy's", "Macys"]
+  CVS:          ["CVS"]
+  Walgreens:    ["Walgreens"]
+  Dermstore:    ["Dermstore"]
+  Space NK:     ["Space NK"]
+  Brand website: ["official website", "brand's website", "brand website", "directly from the brand"]
