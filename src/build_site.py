@@ -12,6 +12,7 @@ import charts as C
 from metrics import brand_table, load, retailer_table, source_table
 
 OUT = ROOT / "docs" / "index.html"
+NAMES = {"gemini": "Google Gemini", "openai": "ChatGPT", "anthropic": "Claude", "perplexity": "Perplexity"}
 
 
 def fig_html(fig, first=False):
@@ -79,8 +80,9 @@ footer{{max-width:1100px;margin:auto;padding:24px;color:var(--muted);font-size:1
 a{{color:var(--accent)}}
 </style></head><body>
 <header><h1>The Agentic Shelf</h1>
-<p class="lede">Shoppers now ask AI assistants what to buy. Every week this project asks four assistants 120
-beauty shopping questions and measures which brands, retailers and sources they recommend.</p>
+<p class="lede">Shoppers now ask AI assistants what to buy. Every week this project asks AI assistants
+({html.escape(', '.join(NAMES.get(x, x) for x in sorted(a.provider.unique())))}) {a.prompt_id.nunique()} beauty shopping
+questions and measures which brands, retailers and sources they recommend.</p>
 {banner}<div class="kpis">{kpi_html}</div>
 <p class="muted">Data through {latest} · updated {dt.date.today().isoformat()} ·
 <a href="https://github.com/jahagi/agentic-shelf">method and code</a></p></header>

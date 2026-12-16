@@ -1,27 +1,32 @@
-# Which AI assistants to audit. Turn a provider on once its API key is available.
-# Model names are confirmed against each provider's model list before the first real run.
+# Which AI assistants to audit. A provider without an API key is skipped automatically.
 runs_per_prompt: 2          # answers vary run to run; repeat each prompt to measure stability
 max_output_tokens: 900
 # memory = answer from training only; web = the assistant's live web search is on
 # (closest to the consumer apps, and it records which sources the assistant cites).
 modes: [memory, web]
+# Stop a provider/mode after this many failures in a row (e.g. free daily quota used up).
+max_consecutive_failures: 5
 
 providers:
-  anthropic:
+  gemini:                    # FREE: key from aistudio.google.com, no billing needed
     enabled: true
-    model: claude-haiku-5-5
-    env_key: ANTHROPIC_API_KEY
-  openai:
-    enabled: true
-    model: gpt-5-mini        # confirm the current small model before the first run
-    env_key: OPENAI_API_KEY
-  gemini:
-    enabled: true
-    model: gemini-2.5-flash  # confirm the current Flash model before the first run
+    # Tried in order; the first model that works is used for the rest of the run.
+    # Flash-Lite has the largest free daily quota.
+    models: [gemini-flash-lite-latest, gemini-2.5-flash-lite, gemini-flash-latest, gemini-2.5-flash]
     env_key: GEMINI_API_KEY
+    seconds_between_calls: 7 # stay under the free tier's requests-per-minute limit
+  # ---- paid APIs: switch on when there is budget ----
+  openai:
+    enabled: false
+    models: [gpt-5-mini]
+    env_key: OPENAI_API_KEY
+  anthropic:
+    enabled: false
+    models: [claude-haiku-5-5]
+    env_key: ANTHROPIC_API_KEY
   perplexity:
-    enabled: true            # always searches the web; skipped automatically without a key
-    model: sonar
+    enabled: false           # always searches the web
+    models: [sonar]
     env_key: PERPLEXITY_API_KEY
 
 # The system prompt is deliberately neutral: we want what a shopper would see.

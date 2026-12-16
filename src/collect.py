@@ -22,7 +22,7 @@ from common import DATA, RAW, load_brands, load_config
 from providers import ASK, WEB_ONLY, _key
 
 
-def call_with_retry(fn, *args, tries=4):
+def call_with_retry(fn, *args, tries=3):
     for i in range(tries):
         try:
             return fn(*args)
@@ -45,41 +45,67 @@ def collect(args):
     prompts = load_prompts(args.limit)
     runs = args.runs or cfg["runs_per_prompt"]
     modes = args.modes or cfg["modes"]
+    max_fail = cfg.get("max_consecutive_failures", 5)
     day = dt.date.today().isoformat()
     outdir = RAW / day
     outdir.mkdir(parents=True, exist_ok=True)
-    failures = 0
+    total_ok = 0
     for name, p in cfg["providers"].items():
         if not p["enabled"] or (args.only and name not in args.only):
             continue
         if not _key(p["env_key"]):
             print(f"skip {name}: {p['env_key']} not set")
             continue
+        pause = p.get("seconds_between_calls", 0)
         for mode in modes:
             if name in WEB_ONLY and mode != "web":
                 continue
+            models = list(p["models"])   # fallbacks: drop a model if it is unavailable
             path = outdir / f"{name}-{mode}.jsonl"
-            print(f"{name} [{mode}] ({p['model']}): {len(prompts)} prompts x {runs} runs -> {path.name}")
+            print(f"{name} [{mode}]: {len(prompts)} prompts x {runs} runs -> {path.name}")
+            fails = ok = 0
             with path.open("a") as f:
                 for row in prompts:
                     for run in range(runs):
+                        if fails >= max_fail or not models:
+                            break
                         t0 = time.time()
-                        try:
-                            text, sources = call_with_retry(
-                                ASK[name], p["model"], cfg["system_prompt"], row["prompt"],
-                                cfg["max_output_tokens"], mode)
-                            err = None
-                        except Exception as e:
-                            text, sources, err = "", [], f"{type(e).__name__}: {str(e)[:300]}"
-                            failures += 1
+                        text, sources, err = "", [], None
+                        while models:
+                            try:
+                                text, sources = call_with_retry(
+                                    ASK[name], models[0], cfg["system_prompt"], row["prompt"],
+                                    cfg["max_output_tokens"], mode)
+                                err = None
+                                break
+                            except Exception as e:
+                                err = f"{type(e).__name__}: {str(e)[:300]}"
+                                if ok == 0 and len(models) > 1:   # nothing worked yet: try next model
+                                    print(f"  {models[0]} unavailable ({err[:120]}); trying {models[1]}")
+                                    models.pop(0)
+                                    continue
+                                break
+                        fails = 0 if err is None else fails + 1
+                        ok += err is None
+                        if err:
                             print(f"  FAILED {row['prompt_id']}: {err}", file=sys.stderr)
                         f.write(json.dumps({
                             "date": day, "collected_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-                            "provider": name, "model": p["model"], "mode": mode, "run": run,
-                            "synthetic": False, "error": err, "latency_s": round(time.time() - t0, 2),
+                            "provider": name, "model": models[0] if models else None, "mode": mode,
+                            "run": run, "synthetic": False, "error": err,
+                            "latency_s": round(time.time() - t0, 2),
                             **row, "answer": text, "sources": sources}) + "\n")
                         f.flush()
-    print(f"done; {failures} failed calls")
+                        time.sleep(pause)
+                    if fails >= max_fail:
+                        print(f"  stopping {name} [{mode}] after {max_fail} failures in a row "
+                              "(likely the free daily limit); partial data kept")
+                        break
+            print(f"  {ok} answers saved")
+            total_ok += ok
+    print(f"done; {total_ok} answers saved")
+    if total_ok == 0:
+        sys.exit("No answers collected: check API keys and model names.")
 
 
 # ---------- synthetic demo data ----------

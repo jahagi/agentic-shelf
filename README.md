@@ -47,8 +47,9 @@ python collect.py --limit 5 --runs 1   # smoke test (needs API keys in env vars)
 python collect.py && python extract.py && python build_site.py
 cd .. && streamlit run app/streamlit_app.py
 ```
-API keys are read from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `PERPLEXITY_API_KEY`;
-any missing key just skips that assistant.
+Runs at **$0** by default: Google Gemini's free tier (key from aistudio.google.com, no billing).
+ChatGPT, Claude and Perplexity are built in but switched off in `config.yaml`; turn them on and set
+`OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `PERPLEXITY_API_KEY` to include them.
 
 Demo without keys (synthetic data, kept in `data/demo/`, never used for findings):
 ```bash
