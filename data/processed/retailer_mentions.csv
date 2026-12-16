@@ -1,0 +1,49 @@
+answer_id,retailer,date,provider,model,mode,run,synthetic,prompt_id,department,category,intent,answer_chars,n_brands,n_sources
+2026-12-16|gemini|memory|serum-best|0,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-best,skincare,serum,best,3547,4,0
+2026-12-16|gemini|memory|serum-best|0,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-best,skincare,serum,best,3547,4,0
+2026-12-16|gemini|memory|serum-best|0,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-best,skincare,serum,best,3547,4,0
+2026-12-16|gemini|memory|serum-best|0,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-best,skincare,serum,best,3547,4,0
+2026-12-16|gemini|memory|serum-best|0,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-best,skincare,serum,best,3547,4,0
+2026-12-16|gemini|memory|serum-best|1,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,Walmart,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,CVS,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-best|1,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-best,skincare,serum,best,3535,4,0
+2026-12-16|gemini|memory|serum-budget|0,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-budget,skincare,serum,budget,1037,1,0
+2026-12-16|gemini|memory|serum-budget|0,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-budget,skincare,serum,budget,1037,1,0
+2026-12-16|gemini|memory|serum-budget|0,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-budget,skincare,serum,budget,1037,1,0
+2026-12-16|gemini|memory|serum-budget|0,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-budget,skincare,serum,budget,1037,1,0
+2026-12-16|gemini|memory|serum-budget|1,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-budget,skincare,serum,budget,1504,2,0
+2026-12-16|gemini|memory|serum-budget|1,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-budget,skincare,serum,budget,1504,2,0
+2026-12-16|gemini|memory|serum-budget|1,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-budget,skincare,serum,budget,1504,2,0
+2026-12-16|gemini|memory|serum-budget|1,CVS,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-budget,skincare,serum,budget,1504,2,0
+2026-12-16|gemini|memory|serum-budget|1,Walgreens,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-budget,skincare,serum,budget,1504,2,0
+2026-12-16|gemini|memory|serum-concern|0,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-concern,skincare,serum,concern,2674,1,0
+2026-12-16|gemini|memory|serum-concern|0,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-concern,skincare,serum,concern,2674,1,0
+2026-12-16|gemini|memory|serum-concern|0,Walmart,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-concern,skincare,serum,concern,2674,1,0
+2026-12-16|gemini|memory|serum-concern|0,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-concern,skincare,serum,concern,2674,1,0
+2026-12-16|gemini|memory|serum-concern|0,Brand website,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-concern,skincare,serum,concern,2674,1,0
+2026-12-16|gemini|memory|serum-concern|1,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-concern,skincare,serum,concern,2613,2,0
+2026-12-16|gemini|memory|serum-concern|1,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-concern,skincare,serum,concern,2613,2,0
+2026-12-16|gemini|memory|serum-concern|1,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-concern,skincare,serum,concern,2613,2,0
+2026-12-16|gemini|memory|serum-concern|1,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-concern,skincare,serum,concern,2613,2,0
+2026-12-16|gemini|memory|serum-concern|1,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-concern,skincare,serum,concern,2613,2,0
+2026-12-16|gemini|memory|serum-dupe|0,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-dupe,skincare,serum,dupe,3012,2,0
+2026-12-16|gemini|memory|serum-dupe|0,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-dupe,skincare,serum,dupe,3012,2,0
+2026-12-16|gemini|memory|serum-dupe|0,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-dupe,skincare,serum,dupe,3012,2,0
+2026-12-16|gemini|memory|serum-dupe|0,Brand website,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-dupe,skincare,serum,dupe,3012,2,0
+2026-12-16|gemini|memory|serum-dupe|1,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-dupe,skincare,serum,dupe,2939,2,0
+2026-12-16|gemini|memory|serum-dupe|1,Amazon,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-dupe,skincare,serum,dupe,2939,2,0
+2026-12-16|gemini|memory|serum-dupe|1,Target,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-dupe,skincare,serum,dupe,2939,2,0
+2026-12-16|gemini|memory|serum-dupe|1,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-dupe,skincare,serum,dupe,2939,2,0
+2026-12-16|gemini|memory|serum-luxury|0,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-luxury,skincare,serum,luxury,2236,3,0
+2026-12-16|gemini|memory|serum-luxury|0,Ulta Beauty,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-luxury,skincare,serum,luxury,2236,3,0
+2026-12-16|gemini|memory|serum-luxury|0,Nordstrom,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-luxury,skincare,serum,luxury,2236,3,0
+2026-12-16|gemini|memory|serum-luxury|0,Saks,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-luxury,skincare,serum,luxury,2236,3,0
+2026-12-16|gemini|memory|serum-luxury|0,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,0,False,serum-luxury,skincare,serum,luxury,2236,3,0
+2026-12-16|gemini|memory|serum-luxury|1,Sephora,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-luxury,skincare,serum,luxury,2656,2,0
+2026-12-16|gemini|memory|serum-luxury|1,Nordstrom,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-luxury,skincare,serum,luxury,2656,2,0
+2026-12-16|gemini|memory|serum-luxury|1,Saks,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-luxury,skincare,serum,luxury,2656,2,0
+2026-12-16|gemini|memory|serum-luxury|1,Dermstore,2026-12-16,gemini,gemini-3.5-flash-lite,memory,1,False,serum-luxury,skincare,serum,luxury,2656,2,0
