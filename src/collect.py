@@ -98,8 +98,11 @@ def collect(args):
                         f.flush()
                         time.sleep(pause)
                     if fails >= max_fail:
+                        hint = ("likely the free daily limit" if "429" in (err or "") or "RESOURCE_EXHAUSTED" in (err or "")
+                                else "check the model names in config.yaml" if "404" in (err or "")
+                                else "see the last error above")
                         print(f"  stopping {name} [{mode}] after {max_fail} failures in a row "
-                              "(likely the free daily limit); partial data kept")
+                              f"({hint}); partial data kept")
                         break
             print(f"  {ok} answers saved")
             total_ok += ok
