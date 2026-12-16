@@ -44,8 +44,9 @@ def brand_race(a, b, n=12):
                  hover_data={"share_of_voice": ":.1%", "date": False},
                  labels={"share_of_voice": "Share of voice", "brand": "", "tier": "Tier"})
     fig.update_yaxes(categoryorder="total ascending")
-    fig.layout.updatemenus[0].buttons[0].args[1]["frame"]["duration"] = 900
-    fig.layout.updatemenus[0].buttons[0].args[1]["transition"]["duration"] = 600
+    if fig.layout.updatemenus:   # Plotly adds the play button only when there are 2+ weeks
+        fig.layout.updatemenus[0].buttons[0].args[1]["frame"]["duration"] = 900
+        fig.layout.updatemenus[0].buttons[0].args[1]["transition"]["duration"] = 600
     return style(fig, 540, pct_x=True)
 
 
